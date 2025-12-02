@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>obligatorio Programacion 1</title>
+    <link rel="stylesheet" href="estilos.css"/>
+</head>
+<body>
+
+  <div id="contenedor">
+    <header id="comprador">
+      <section id="navComprador">
+      <nav>
+        <ul id="navPrincipal">
+          <li id="btnCompProductos">
+            <a>Productos</a>
+          </li>
+          <li id="btnComprasUsuarioLogeado">
+            <a>Lista de Compras</a>
+          </li>
+          <li id="btnCompOfertas">
+            <a>Ofertas</a>
+          </li>
+          <li type="button" id="cierreSesionComp">
+            <a>Cerrar Sesion</a>
+          </li>
+        </ul>
+      </nav>
+    </section>
+    </header>
+
+    <header id="administrador">
+      <section id="navAdmin">
+      <nav>
+        <ul id="navPrincipal">
+          <li id="btnSecAdminListadoCompras">
+            <a>Listado Compras</a>
+          </li>
+          <li id="btnSecAdminCrear">
+            <a>Crear Producto</a>
+          </li>
+          <li id="btnSecAdminAdministrarProductos">
+            <a>Administrar Productos</a>
+          </li>
+          <li id="btnSecAdminInforme">
+            <a>Informe Ganancias</a>
+          </li>
+          <li id="cierreSesionAdmin">
+            <a>Cerrar Sesion</a>
+          </li>
+        </ul>
+      </nav>
+    </section>
+    </header>
+    
+    <section id="primeraPagina">
+      <h1>Bienvenidos a la Aplicación</h1>  
+
+      <h3>Seleccione la opción que desea realizar</h3>
+      <input type="button" value="Ir a inicio de Sesion" id="btnIrInicioSesion"><br>
+      <input type="button" value="Ir a registro nuevo usuario" id="btnIrRegistroUsuario"><br>
+    </section>
+
+    <section id="registroCompradores">
+<h1>Registro</h1>
+      <label for="txtNombre"><h3>Nombre</h3></label>
+      <input type="text" id="txtNombre"><br>
+      <label for="txtApellido"><h3>Apellido:</h3></label>
+      <input type="text" id="txtApellido"><br>
+      <label for="txtNombreUsuario"><h3>Nombre de Usuario:</h3></label>
+      <input type="text" id="txtNombreUsuario"><br>
+      <label for="txtContraseña"><h3>Contraseña:</h3></label>
+      <input type="password" id="txtContraseña"><br>
+      <label for="txtNumTarjeta"><h3>Numero de Tarjeta:</h3></label>
+      <input type="text" id="txtNumTarjeta"><br>
+      <label for="txtCvc"><h3>CVC:</h3></label>
+      <input type="number" id="txtCvc"><br>
+
+      <input type="button" value="Registarse" id="btnRegistroComprador"><br>
+      <p id="pMensajeRegistroComp"></p><br>
+      <input type="button" value="Volver a Inicio" id="irPrimeraPagina"><br>
+    </section>
+    
+    <section id="ingresoSistema">
+      <label for="txtNombreUsuarioIngreso"><h3>Nombre de Usuario:</h3></label>
+      <input type="text" id="txtNombreUsuarioIngreso"><br>
+      <label for="txtContraseñaIngreso"><h3>Contraseña:</h3></label>
+      <input type="password" id="txtContraseñaIngreso"><br>
+      
+      <input type="button" value="Ingresar" id="btnIngresoUsuario"><br>
+      <p id="pErrorIngresoUsuario"></p><br>
+      <input type="button" value="Volver a Inicio" id="btnIrPrimeraPagina">
+    </section>
+
+<section id="compraProductos"> 
+<h1>Compra de Productos</h1><br>
+
+
+<h2>Ingresar Compra</h2>
+<h3>Seleccione producto a comprar:</h3><select name="Seleccione Producto" id="slcProdcutos"></select>
+<label for="txtCantidadComprar"><h3>Ingrese Cantidad a Comprar:</h3></label>
+<input type="number" id="txtCantidadComprar"><br>
+<input type="button" value="Añadir Compra" id="btnComprar">
+<h2>Productos Disponibles</h2>
+<table border="1">
+  <thead>
+    <tr>
+      <th>Nombre</th>
+      <th>Descripcion</th>
+      <th>Precio</th>
+      <th>Oferta</th>
+      <th>Imagen</th>
+    </tr>
+  </thead>
+<tbody id="tblProductosActivos"></tbody>
+</table>
+</section> 
+
+  <section id="verListaComprasLogeado">
+    <h1>Lista de Compras</h3>
+      
+      <h3>Compras Pendientes</h3>
+  <table border="1">
+  <thead>
+    <tr>
+      <th>Producto</th>
+      <th>Unidades</th>
+      <th>Monto Total</th>
+      <th>Estado</th>
+    </tr>
+  </thead>
+<tbody id="tblListaComprasPendientesLogeado"></tbody>
+</table>
+
+  <h3>Compras Aprobadas</h3>
+  <table border="1">
+    <thead>
+      <tr>
+        <th>Producto</th>
+        <th>Unidades</th>
+        <th>Monto Total</th>
+        <th>Estado</th>
+      </tr>
+    </thead>
+  <tbody id="tblListaComprasAprobadasLogeado"></tbody>
+  </table>
+  <h3>Compras Canceladas</h3>
+  <table border="1">
+    <thead>
+      <tr>
+        <th>Producto</th>
+        <th>Unidades</th>
+        <th>Monto Total</th>
+        <th>Estado</th>
+      </tr>
+    </thead>
+  <tbody id="tblListaComprasCanceladaLogeado"></tbody>
+  </table>
+  <p id="pInformeComprasAprobadas"></p>
+  </section>
+
+  <section id="verProductosOferta">
+    <h1>Productos en Oferta</h1><br>
+    
+    <table border="1">
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Descripcion</th>
+          <th>Precio</th>
+          <th>Oferta</th>
+          <th>Imagen</th>
+        </tr>
+      </thead>
+    <tbody id="tblProductosOferta"></tbody>
+    </table><br>
+
+    <h2>Ingresar Compra</h2>
+    <h3>Seleccione Producto a comprar:</h3><select name="Seleccione Producto" id="slcProdcutosOferta"></select>
+    <label for="txtCantidadComprarOferta"><h3>Ingrese Cantidad a Comprar:</h3></label>
+    <input type="number" id="txtCantidadComprarOferta"><br>
+    <input type="button" value="Añadir Compra" id="btnComprarOferta">
+    <p id="pErrorCompraOferta"></p>
+
+  </section>
+
+  <section id="listaAprobacionCompras">
+    <h1>Listado y Aprobacion de Compras</h1><br>
+
+  <h3>Compras pendientes</h3>
+
+  <table border="1">
+  <thead>
+    <tr>
+      <th>NombreUsuario</th>
+      <th>Producto</th>
+      <th>Unidades</th>
+      <th>Monto Total</th>
+      <th>Monto Disponible</th>
+      <th>Estado</th>
+    </tr>
+  </thead>
+<tbody id="tblListaComprasPendientes">
+</tbody>
+</table>
+  
+
+<h3>Compras Aprobadas</h3>
+<table border="1">
+  <thead>
+    <tr>
+      <th>NombreUsuario</th>
+      <th>Producto</th>
+      <th>Unidades</th>
+      <th>Monto Total</th>
+      <th>Monto Disponible</th>
+      <th>Estado</th>
+    </tr>
+  </thead>
+<tbody id="tblListaComprasAprobadas"></tbody>
+</table>
+
+  <h3>Compras Canceladas</h3>
+<table border="1">
+  <thead>
+    <tr>
+      <th>NombreUsuario</th>
+      <th>Producto</th>
+      <th>Unidades</th>
+      <th>Monto Total</th>
+      <th>Monto Disponible</th>
+      <th>Estado</th>
+    </tr>
+  </thead>
+<tbody id="tblListaComprasCanceladas"></tbody>
+
+</table>
+  </section>
+    
+    <section id="crearProductos">
+      <h1>Crear Producto</h1>
+      <label for="txtNombreProducto"><h3>Nombre del Producto:</h3></label>
+      <input type="text" id="txtNombreProducto"><br>
+      <label for="txtPrecioProducto"><h3>Precio:</h3></label>
+      <input type="number" id="txtPrecioProducto"><br>
+      <label for="txtDescripcionProducto"><h3>Precio:</h3></label>
+      <input type="text" id="txtDescripcionProducto"><br>
+      <label for="fileFoto"><h3>Imagen:</h3></label>
+      <input type="file" id="fileFoto"><br>
+      <label for="txtStockProducto"><h3>Stock inicial:</h3></label>
+      <input type="number" id="txtStockProducto"><br>
+      
+      <input type="button" value="Crear Producto" id="btnCrearProducto"><br>
+      <p id="pErrorCrearProducto"></p>
+
+
+    </section>
+
+  <section id="administrarProductos">
+    <h1>Administrar Productos</h1><br>
+
+    <table border="1">
+      <thead>
+        <tr>
+          <th>Id</th>
+          <th>Nombre</th>
+          <th>Precio</th>
+          <th>Descripcion</th>
+          <th>Imagen</th>
+          <th>Stock</th>
+          <th>Nuevo Stock</th>
+          <th>Estado</th>
+          <th>Modificar Estado</th>
+          <th>Oferta</th>
+          <th>oferta si no</th>
+        </tr>
+      </thead>
+    <tbody id="tblProductos"></tbody>
+    
+  </table>
+
+</section> 
+
+<section id="informe">
+
+  <h1>Informe de ventas y ganancia</h1>
+  <p id="pInforme"></p>
+
+</section>
+<section id="footer">
+<footer>
+  <a href="https://www.ort.edu.uy"><h2>Universidad ORT</h2></a>
+</footer>
+</section>
+    <script src="js/obligatorio.js"></script>
+</body>
+</html>
